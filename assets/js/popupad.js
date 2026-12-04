@@ -1,4 +1,4 @@
-/* Pop up AD for visiting users (from limitlessmusic.official js/popup.js) */
+/* Pop up AD for visiting users (markup: #popup in index.html, styles: assets/css/popupad.css) */
 document.addEventListener('DOMContentLoaded', () => {
   const popup = document.getElementById('popup');
   const closeBtn = document.getElementById('close');
@@ -6,11 +6,15 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const setPopupOpen = open => popup.classList.toggle('is-open', open);
 
-  // Show the popup when the page loads
-  setPopupOpen(true);
+  // Show the ad shortly after the page loads, so visitors see the site first
+  setTimeout(() => setPopupOpen(true), 1200);
 
-  // Close with the "x", a click outside the popup content, or Escape
+  // Close with the "x", "Maybe later", a click outside the card, or Escape
   closeBtn.addEventListener('click', () => setPopupOpen(false));
+
+  popup.querySelectorAll('[data-popup-dismiss]').forEach(button => {
+    button.addEventListener('click', () => setPopupOpen(false));
+  });
 
   popup.addEventListener('click', event => {
     if (event.target === popup) setPopupOpen(false);

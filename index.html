@@ -533,56 +533,38 @@
     </div>
   </div>
 
-  <!-- Pop up AD for visiting user (from limitlessmusic.official) -->
-  <div class="popup" id="popup" role="dialog" aria-modal="true" aria-label="Limitless Studio">
-    <div class="popup-content" style="background-image: url(./assets/img/gif/10.gif); background-position: center; background-size: cover; border-color: transparent;">
+  <!-- Pop up AD for visiting users: styles in assets/css/popupad.css, open/close in assets/js/popupad.js -->
+  <div class="popup" id="popup" role="dialog" aria-modal="true" aria-labelledby="popupAdTitle">
+    <div class="popup-content">
 
-      <button type="button" class="close" id="close" aria-label="Close">&times;</button>
+      <button type="button" class="popup-close" id="close" aria-label="Close">&times;</button>
 
-      <h2 class="title">Limitless Studio</h2>
-
-      <!-- <h1 class="title">Marketing/Streaming</h1> -->
-
-      <!-- Letters marquee -->
-      <div class="marquee">
-        <div class="marquee__group2">
-          <span>Urban ⨝</span>
-          <span>Rap ⨝ HipHop ⨝</span>
-          <span>Dembow ⨝ Bachata ⨝</span>
-        </div>
-        <div class="marquee__group2" aria-hidden="true">
-          <span>Urban ⨝</span>
-          <span>Rap ⨝ HipHop ⨝</span>
-          <span>Dembow ⨝ Bachata ⨝</span>
-        </div>
+      <!-- Banner (animated logo) -->
+      <div class="popup-media">
+        <span class="popup-badge"><span class="popup-badge-dot" aria-hidden="true"></span>Limitless Studio</span>
       </div>
 
-      <br>
-      <br>
-      <br>
-      <br>
-      <br>
-      <br>
+      <div class="popup-body">
+        <p class="popup-eyebrow">Music visuals &middot; Edits &middot; Promo</p>
+        <h2 class="popup-title" id="popupAdTitle">Keep the visuals <span>limitless.</span></h2>
+        <p class="popup-text">Enjoying the edits? Buy us a coffee and help fund the next drop of videos for the culture.</p>
 
-      <a href="https://ko-fi.com/devs_support" target="_blank" rel="noopener" class="popupmarkettingbtn shadow__btn title" style="font-size: 20px; font-weight: 700; color: rgb(255, 255, 255); cursor: pointer; padding: 10px;">
-        Support Platform
-      </a>
-
-      <br>
-
-      <!-- <div class="popupmarkettingbtn">
-        <ul class="h2" style="font-size: 20px; font-weight: 600; list-style-type: none;">
-          <li>Songs</li>
-          <li>Albums</li>
-          <li>Videos</li>
+        <ul class="popup-tags" aria-label="Genres">
+          <li>Urban</li>
+          <li>Rap</li>
+          <li>Hip Hop</li>
+          <li>Dembow</li>
+          <li>Bachata</li>
         </ul>
-      </div> -->
 
-      <!-- <a class="popupmarkettingbtn shadow__btn title" href="https://ko-fi.com/devs_support" target="_blank" rel="noopener" style="color: rgb(255, 255, 255); font-size: 20px;">
-        Support Project
-      </a> -->
+        <a class="popup-cta" href="https://ko-fi.com/devs_support" target="_blank" rel="noopener">
+          <i class="fa fa-coffee" aria-hidden="true"></i>
+          Support on Ko-fi
+        </a>
+        <button type="button" class="popup-later" data-popup-dismiss>Maybe later</button>
 
-      <!-- <p class="title" style="font-weight: 700; color: white;">Check Projects</p> -->
+        <p class="popup-note">Secure checkout on Ko-fi &middot; Any amount helps</p>
+      </div>
 
     </div>
   </div>

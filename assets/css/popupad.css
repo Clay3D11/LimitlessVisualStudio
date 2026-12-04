@@ -1,27 +1,30 @@
 /* ==========================================================
-   Pop up AD for visiting users.
-   Copied from limitlessmusic.official(Updated):
-   css/popup.css, the .marquee/.marquee__group2 rules from
-   css/lettermarquee.css, .shadow__btn from css/allbutton.css
-   and .title from style.css. Scoped to #popup so the generic
-   class names never touch the rest of the site.
+   Pop up AD for visiting users (opened by assets/js/popupad.js).
+   A modern ad card: animated banner on top, short copy, genre
+   tags, one Ko-fi call to action and a soft "Maybe later".
+   Uses the site tokens from style.css (--panel-solid, --text,
+   --muted, --line, --accent, --accent-2, --neon, --gold).
+   Scoped to #popup so it never touches the rest of the site.
    ========================================================== */
 
-/* ---------- Overlay + panel (popup.css) ---------- */
+/* ---------- Overlay ---------- */
 #popup.popup {
-  display: none; /* Hidden by default, shown by popupad.js */
   position: fixed;
-  z-index: 1001; /* above the header and quick dock */
-  left: 0;
-  top: 0;
-  width: 100%;
-  height: 100%;
+  inset: 0;
+  z-index: 1001; /* above the header, quick dock and other popups */
+  display: none; /* shown by popupad.js */
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
   overflow-y: auto;
-  background-color: rgba(0, 0, 0, 0.5);
+  background: rgba(3, 4, 8, 0.7);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
 }
 
 #popup.popup.is-open {
-  display: block;
+  display: flex;
+  animation: popup-ad-fade 0.35s ease both;
 }
 
 /* The page behind stays put while the popup is open */
@@ -29,118 +32,235 @@ html:has(#popup.is-open) {
   overflow: hidden;
 }
 
+/* ---------- Card ---------- */
 #popup .popup-content {
-  margin: 15% auto;
-  padding: 20px;
-  border: 1px solid #888;
-  width: 300px;
-  border-radius: 10px;
-  text-align: center;
-}
-
-#popup .close {
-  padding: 0;
-  border: 0;
-  background: none;
-  color: #ff0000;
-  float: right;
-  font-size: 38px;
-  font-weight: bold;
-  line-height: 1;
-}
-
-#popup .close:hover,
-#popup .close:focus {
-  color: black;
-  text-decoration: none;
-  cursor: pointer;
-}
-
-/* ---------- Titles (style.css) ---------- */
-#popup .title {
-  color: white;
-  text-align: center;
-  font-size: 28px;
-  font-family: 'Times New Roman', serif;
-  text-shadow: 0 0 5px #00fffb, 0 0 10px #0081bc;
-}
-
-/* ---------- Letters marquee (lettermarquee.css) ---------- */
-#popup .marquee {
-  display: flex;
+  position: relative;
+  width: min(380px, 100%);
+  margin: auto;
   overflow: hidden;
-  user-select: none;
-  gap: 1.5rem;
+  border: 1px solid rgba(0, 232, 255, 0.22);
+  border-radius: 22px;
+  background: var(--panel-solid, #11131d); /* same color the banner fades into */
+  box-shadow:
+    0 30px 80px rgba(0, 0, 0, 0.55),
+    0 0 50px rgba(0, 232, 255, 0.12);
+  color: var(--text, #f6f7fb);
+  font-family: "Poppins", sans-serif;
+  text-align: left;
 }
 
-#popup .marquee:hover {
-  -webkit-text-stroke: 1.5px #fff;
-  -webkit-text-fill-color: transparent;
+#popup.is-open .popup-content {
+  animation: popup-ad-rise 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+/* ---------- Close ---------- */
+#popup .popup-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 50%;
+  background: rgba(7, 8, 13, 0.6);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  color: #fff;
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+#popup .popup-close:hover,
+#popup .popup-close:focus-visible {
+  background: rgba(255, 255, 255, 0.16);
+  transform: rotate(90deg);
+}
+
+/* ---------- Banner ---------- */
+#popup .popup-media {
+  position: relative;
+  aspect-ratio: 2 / 1;
+  background: #000 url("../img/gif/10.gif") center / cover no-repeat;
+}
+
+/* Fades the banner into the card */
+#popup .popup-media::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 45%;
+  background: linear-gradient(to bottom, transparent, var(--panel-solid, #11131d));
+}
+
+#popup .popup-badge {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.35rem 0.75rem;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 999px;
+  background: rgba(7, 8, 13, 0.6);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+#popup .popup-badge-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--neon, #00e8ff);
+  box-shadow: 0 0 10px var(--neon, #00e8ff);
+  animation: popup-ad-pulse 1.8s ease-in-out infinite;
+}
+
+/* ---------- Copy ---------- */
+#popup .popup-body {
+  position: relative;
+  padding: 0.25rem 1.5rem 1.5rem;
+}
+
+#popup .popup-eyebrow {
+  margin: 0 0 0.4rem;
+  color: var(--accent, #58f0ff);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+#popup .popup-title {
+  margin: 0 0 0.6rem;
+  font-size: clamp(1.55rem, 6vw, 1.85rem);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+
+#popup .popup-title span {
+  background: linear-gradient(90deg, var(--accent, #58f0ff), #8fa2ff);
+  -webkit-background-clip: text;
+  background-clip: text;
   color: transparent;
-  transition: all 0.5s ease;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  text-shadow: 0 0 15px #00fffb, 0 0 15px #0081bc;
 }
 
-#popup .marquee__group2 {
-  flex-shrink: 0;
+#popup .popup-text {
+  margin: 0 0 1rem;
+  color: var(--muted, #b5bccf);
+  font-size: 0.92rem;
+  line-height: 1.55;
+}
+
+/* ---------- Genre tags ---------- */
+#popup .popup-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0 0 1.25rem;
+  padding: 0;
+  list-style: none;
+}
+
+#popup .popup-tags li {
+  padding: 0.3rem 0.7rem;
+  border: 1px solid var(--line, rgba(255, 255, 255, 0.12));
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text, #f6f7fb);
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+/* ---------- Buttons ---------- */
+#popup .popup-cta {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 1.5rem;
-  min-width: 100%;
-  animation: popup-marquee-scroll 8s linear infinite;
-}
-
-#popup .marquee__group2 span {
-  color: #ffffff;
-  font-size: 2vw;
-  font-weight: 800;
-  white-space: nowrap;
-  font-family: "Syne", sans-serif;
-  text-shadow: 0 0 0px #06a4ff, 0 0 5px #00ccff;
-}
-
-@keyframes popup-marquee-scroll {
-  from {
-    transform: translateX(0);
-  }
-  to {
-    transform: translateX(calc(-100% - 2rem));
-  }
-}
-
-@media only screen and (max-width: 430px) {
-  #popup .marquee__group2 span {
-    font-size: 11.5vw;
-  }
-}
-
-/* ---------- Glow buttons (allbutton.css) ---------- */
-#popup .shadow__btn {
-  display: block;
-  position: relative;
-  width: fit-content;
-  margin: auto;
-  padding: 10px 20px;
-  border: none;
-  border-radius: 7px;
+  justify-content: center;
+  gap: 0.55rem;
+  width: 100%;
+  padding: 0.9rem 1rem;
+  border-radius: 14px;
+  background: linear-gradient(135deg, var(--accent, #58f0ff), var(--accent-2, #0926ff));
+  box-shadow: 0 10px 30px rgba(0, 140, 255, 0.35);
   color: #fff;
-  background: rgba(0, 140, 255, 0);
-  box-shadow: 0 0 25px rgb(0, 140, 255);
-  font-size: 17px;
+  font-size: 1rem;
   font-weight: 700;
-  letter-spacing: 4px;
   text-decoration: none;
-  text-transform: uppercase;
-  cursor: pointer;
-  transition: box-shadow 0.5s;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
-#popup .shadow__btn:hover {
-  box-shadow: 0 0 5px rgb(0, 140, 255),
-              0 0 25px rgb(0, 140, 255),
-              0 0 50px rgb(0, 140, 255),
-              0 0 100px rgb(0, 140, 255);
+#popup .popup-cta:hover,
+#popup .popup-cta:focus-visible {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 38px rgba(0, 140, 255, 0.5);
+}
+
+#popup .popup-cta .fa {
+  font-size: 1.1rem;
+}
+
+#popup .popup-later {
+  display: block;
+  width: 100%;
+  margin-top: 0.5rem;
+  padding: 0.65rem;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  color: var(--muted, #b5bccf);
+  font: inherit;
+  font-size: 0.88rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: color 0.2s ease, background 0.2s ease;
+}
+
+#popup .popup-later:hover,
+#popup .popup-later:focus-visible {
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text, #f6f7fb);
+}
+
+#popup .popup-note {
+  margin: 0.75rem 0 0;
+  color: var(--muted, #b5bccf);
+  font-size: 0.72rem;
+  text-align: center;
+  opacity: 0.75;
+}
+
+/* ---------- Motion ---------- */
+@keyframes popup-ad-fade {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes popup-ad-rise {
+  from { opacity: 0; transform: translateY(28px) scale(0.96); }
+  to   { opacity: 1; transform: none; }
+}
+
+@keyframes popup-ad-pulse {
+  0%, 100% { opacity: 1; }
+  50%      { opacity: 0.35; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #popup.popup.is-open,
+  #popup.is-open .popup-content,
+  #popup .popup-badge-dot {
+    animation: none;
+  }
 }
