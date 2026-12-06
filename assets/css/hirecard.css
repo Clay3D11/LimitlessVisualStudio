@@ -1,0 +1,391 @@
+/* ==========================================================
+   Hire card: second pop-up (opened by assets/js/hirecard.js).
+   Shows the video editor's skills and leads to Contact.
+   Opens from the "Hire" nav link and once right after the
+   first ad (#popup) is closed. Scoped to #hireCard so it
+   never touches the first ad or the rest of the site.
+   Uses the site tokens from style.css.
+   ========================================================== */
+
+/* ---------- Nav link ("Hire" with a live green dot) ---------- */
+.nav-links .nav-hire {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.nav-hire-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #35e08a;
+  box-shadow: 0 0 8px #35e08a;
+  animation: hire-pulse 1.8s ease-in-out infinite;
+}
+
+/* ---------- Overlay ---------- */
+#hireCard.hire {
+  position: fixed;
+  inset: 0;
+  z-index: 1001;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  overflow-y: auto;
+  background: rgba(3, 4, 8, 0.72);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+#hireCard.hire.is-open {
+  display: flex;
+  animation: hire-fade 0.35s ease both;
+}
+
+html:has(#hireCard.is-open) {
+  overflow: hidden;
+}
+
+/* ---------- Card ---------- */
+#hireCard .hire-card {
+  position: relative;
+  width: min(440px, 100%);
+  margin: auto;
+  overflow: hidden;
+  border: 1px solid rgba(0, 232, 255, 0.22);
+  border-radius: 22px;
+  background: var(--panel-solid, #11131d);
+  box-shadow:
+    0 30px 80px rgba(0, 0, 0, 0.55),
+    0 0 50px rgba(0, 232, 255, 0.12);
+  color: var(--text, #f6f7fb);
+  font-family: "Poppins", sans-serif;
+  text-align: left;
+}
+
+#hireCard.is-open .hire-card {
+  animation: hire-rise 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+/* ---------- Close ---------- */
+#hireCard .hire-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 50%;
+  background: rgba(7, 8, 13, 0.6);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  color: #fff;
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+#hireCard .hire-close:hover,
+#hireCard .hire-close:focus-visible {
+  background: rgba(255, 255, 255, 0.16);
+  transform: rotate(90deg);
+}
+
+/* ---------- Showreel banner ---------- */
+#hireCard .hire-media {
+  position: relative;
+  aspect-ratio: 16 / 8;
+  background: #000;
+}
+
+#hireCard .hire-media video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+#hireCard .hire-media::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 55%;
+  background: linear-gradient(to bottom, transparent, var(--panel-solid, #11131d));
+  pointer-events: none;
+}
+
+#hireCard .hire-badge {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.35rem 0.75rem;
+  border: 1px solid rgba(53, 224, 138, 0.35);
+  border-radius: 999px;
+  background: rgba(7, 8, 13, 0.65);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+#hireCard .hire-badge .nav-hire-dot {
+  width: 8px;
+  height: 8px;
+}
+
+/* ---------- Editor line (avatar + role), overlapping the banner ---------- */
+#hireCard .hire-editor {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  margin: -2.4rem 1.5rem 0.9rem;
+}
+
+#hireCard .hire-avatar {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 56px;
+  height: 56px;
+  border: 2px solid var(--panel-solid, #11131d);
+  border-radius: 16px;
+  background: linear-gradient(135deg, var(--accent, #58f0ff), var(--accent-2, #0926ff));
+  box-shadow: 0 8px 24px rgba(0, 140, 255, 0.4);
+  color: #fff;
+  font-size: 1.35rem;
+}
+
+#hireCard .hire-role {
+  margin: 0;
+  color: var(--accent, #58f0ff);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+#hireCard .hire-name {
+  margin: 0.1rem 0 0;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+/* ---------- Copy ---------- */
+#hireCard .hire-body {
+  padding: 0 1.5rem 1.5rem;
+}
+
+#hireCard .hire-title {
+  margin: 0 0 0.55rem;
+  font-size: clamp(1.5rem, 6vw, 1.8rem);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+
+#hireCard .hire-title span {
+  background: linear-gradient(90deg, var(--accent, #58f0ff), #8fa2ff);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+#hireCard .hire-text {
+  margin: 0 0 1.1rem;
+  color: var(--muted, #b5bccf);
+  font-size: 0.9rem;
+  line-height: 1.55;
+}
+
+#hireCard .hire-label {
+  margin: 0 0 0.5rem;
+  color: var(--muted, #b5bccf);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+/* ---------- Tools (real app icons) ---------- */
+#hireCard .hire-tools {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.5rem;
+  margin: 0 0 1.1rem;
+  padding: 0;
+  list-style: none;
+}
+
+#hireCard .hire-tools li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.6rem 0.3rem;
+  border: 1px solid var(--line, rgba(255, 255, 255, 0.12));
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.03);
+  font-size: 0.66rem;
+  font-weight: 500;
+  text-align: center;
+  line-height: 1.2;
+}
+
+#hireCard .hire-tools img {
+  width: 30px;
+  height: 30px;
+  object-fit: contain;
+}
+
+/* ---------- Skills ---------- */
+#hireCard .hire-skills {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.45rem 0.9rem;
+  margin: 0 0 1.1rem;
+  padding: 0;
+  list-style: none;
+}
+
+#hireCard .hire-skills li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.84rem;
+}
+
+#hireCard .hire-skills i {
+  width: 1rem;
+  color: var(--neon, #00e8ff);
+  text-align: center;
+}
+
+/* ---------- Promise strip ---------- */
+#hireCard .hire-perks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0 0 1.25rem;
+  padding: 0;
+  list-style: none;
+}
+
+#hireCard .hire-perks li {
+  padding: 0.3rem 0.7rem;
+  border: 1px solid rgba(0, 232, 255, 0.25);
+  border-radius: 999px;
+  background: rgba(0, 232, 255, 0.06);
+  font-size: 0.72rem;
+  font-weight: 500;
+}
+
+/* ---------- Buttons ---------- */
+#hireCard .hire-actions {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 0.5rem;
+}
+
+#hireCard .hire-cta,
+#hireCard .hire-work {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.9rem 0.8rem;
+  border-radius: 14px;
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+#hireCard .hire-cta {
+  border: 0;
+  background: linear-gradient(135deg, var(--accent, #58f0ff), var(--accent-2, #0926ff));
+  box-shadow: 0 10px 30px rgba(0, 140, 255, 0.35);
+  color: #fff;
+}
+
+#hireCard .hire-cta:hover,
+#hireCard .hire-cta:focus-visible {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 38px rgba(0, 140, 255, 0.5);
+}
+
+#hireCard .hire-work {
+  border: 1px solid var(--line, rgba(255, 255, 255, 0.12));
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text, #f6f7fb);
+}
+
+#hireCard .hire-work:hover,
+#hireCard .hire-work:focus-visible {
+  background: rgba(255, 255, 255, 0.09);
+}
+
+#hireCard .hire-note {
+  margin: 0.8rem 0 0;
+  color: var(--muted, #b5bccf);
+  font-size: 0.72rem;
+  text-align: center;
+  opacity: 0.8;
+}
+
+#hireCard .hire-cta,
+#hireCard .hire-work {
+  white-space: nowrap;
+}
+
+/* ---------- Phones ---------- */
+@media (max-width: 640px) {
+  #hireCard .hire-media { aspect-ratio: 16 / 7; }
+  #hireCard .hire-body { padding: 0 1.15rem 1.15rem; }
+  #hireCard .hire-editor { margin-inline: 1.15rem; }
+}
+
+/* ---------- Small phones ---------- */
+@media (max-width: 360px) {
+  #hireCard .hire-tools { grid-template-columns: repeat(2, 1fr); }
+  #hireCard .hire-skills { grid-template-columns: 1fr; }
+  #hireCard .hire-actions { grid-template-columns: 1fr; }
+}
+
+/* ---------- Motion ---------- */
+@keyframes hire-fade {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes hire-rise {
+  from { opacity: 0; transform: translateY(28px) scale(0.96); }
+  to   { opacity: 1; transform: none; }
+}
+
+@keyframes hire-pulse {
+  0%, 100% { opacity: 1; }
+  50%      { opacity: 0.35; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #hireCard.hire.is-open,
+  #hireCard.is-open .hire-card,
+  .nav-hire-dot {
+    animation: none;
+  }
+}

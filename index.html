@@ -26,6 +26,8 @@
   <link rel="stylesheet" href="assets/css/igbutton.css">
   <!-- Pop up AD for visiting user (from limitlessmusic.official) -->
   <link rel="stylesheet" href="assets/css/popupad.css">
+  <!-- Hire card: second pop-up (video editor skills + contact) -->
+  <link rel="stylesheet" href="assets/css/hirecard.css">
 </head>
 <body>
 
@@ -46,6 +48,7 @@
       <a href="#services">Services</a>
       <a href="#process">Process</a>
       <a href="https://limitlessvisual.com/#pricing">Pricing</a>
+      <a class="nav-hire" href="#hire" data-hire-open aria-haspopup="dialog"><span class="nav-hire-dot" aria-hidden="true"></span>Hire</a>
       <a href="#contact">Contact</a>
 
       <!-- Instagram button (from limitlessmusic.official) — add the profile link in href -->
@@ -569,6 +572,70 @@
     </div>
   </div>
 
+  <!-- Hire card: second pop-up, shows the video editor's skills (styles: assets/css/hirecard.css, open/close: assets/js/hirecard.js) -->
+  <div class="hire" id="hireCard" role="dialog" aria-modal="true" aria-labelledby="hireTitle">
+    <div class="hire-card">
+
+      <button type="button" class="hire-close" aria-label="Close">&times;</button>
+
+      <!-- Showreel banner (plays only while the card is open) -->
+      <div class="hire-media">
+        <video src="assets/videos/BookerTcom.mp4" poster="assets/img/posters/bookertcom.webp" muted loop playsinline preload="none" aria-hidden="true"></video>
+        <span class="hire-badge"><span class="nav-hire-dot" aria-hidden="true"></span>Available for new projects</span>
+      </div>
+
+      <div class="hire-editor">
+        <span class="hire-avatar" aria-hidden="true"><i class="fas fa-film"></i></span>
+        <div>
+          <p class="hire-role">Video Editor &middot; Motion Designer</p>
+          <p class="hire-name">Limitless Studio</p>
+        </div>
+      </div>
+
+      <div class="hire-body">
+        <h2 class="hire-title" id="hireTitle">Hire the editor behind <span>every frame.</span></h2>
+        <p class="hire-text">Send your raw footage and the vibe you want. I cut it into a release-ready visual built to stop the scroll &mdash; for artists, creators, and brands.</p>
+
+        <p class="hire-label">Tools</p>
+        <ul class="hire-tools">
+          <li><img src="assets/img/icons/pr.png" alt="">Premiere Pro</li>
+          <li><img src="assets/img/icons/ae.png" alt="">After Effects</li>
+          <li><img src="assets/img/icons/Blender.png" alt="">Blender</li>
+          <li><img src="assets/img/icons/unrealengine.png" alt="">Unreal Engine</li>
+        </ul>
+
+        <p class="hire-label">Skills</p>
+        <ul class="hire-skills">
+          <li><i class="fas fa-music" aria-hidden="true"></i>Beat-synced cuts</li>
+          <li><i class="fas fa-palette" aria-hidden="true"></i>Color grading</li>
+          <li><i class="fas fa-magic" aria-hidden="true"></i>VFX &amp; transitions</li>
+          <li><i class="fas fa-font" aria-hidden="true"></i>Motion titles</li>
+          <li><i class="fas fa-volume-up" aria-hidden="true"></i>Sound design</li>
+          <li><i class="fas fa-closed-captioning" aria-hidden="true"></i>Captions</li>
+        </ul>
+
+        <ul class="hire-perks" aria-label="What you get">
+          <li>Music videos</li>
+          <li>Promo ads</li>
+          <li>Reels &amp; Shorts</li>
+          <li>Revision pass</li>
+          <li>Fast delivery</li>
+        </ul>
+
+        <div class="hire-actions">
+          <a class="hire-cta" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=v.clainer11@gmail.com&amp;su=Hire%20a%20Video%20Editor%20-%20Limitless%20Studio" target="_blank" rel="noopener">
+            <i class="fas fa-paper-plane" aria-hidden="true"></i>
+            Contact
+          </a>
+          <button type="button" class="hire-work" data-modal="projectsModal" data-hire-dismiss>See the work</button>
+        </div>
+
+        <p class="hire-note">Send your footage, deadline &amp; budget &middot; Let&rsquo;s build it</p>
+      </div>
+
+    </div>
+  </div>
+
   <script src="assets/js/script.js"></script>
 
   <!-- Music player + popups / quick dock -->
@@ -580,5 +647,8 @@
 
   <!-- Pop up AD for visiting user -->
   <script src="assets/js/popupad.js"></script>
+
+  <!-- Hire card (second pop-up) -->
+  <script src="assets/js/hirecard.js"></script>
 </body>
 </html>
